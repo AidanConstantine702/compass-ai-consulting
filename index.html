@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compass AI Consulting — AI that moves your business forward.</title>
+<meta name="description" content="Compass AI Consulting helps businesses identify and deploy the right AI solutions — from process automation to customer experience, data analytics, and more. Book a free discovery call.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://compassai.consulting/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Compass AI Consulting — AI that moves your business forward.">
+<meta property="og:description" content="Compass maps the right AI solutions to your business — from first deployment to full transformation. Pre-built modules, deployed in days.">
+<meta property="og:url" content="https://compassai.consulting/">
+<meta property="og:site_name" content="Compass AI Consulting">
+<meta property="og:locale" content="en_US">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Compass AI Consulting — AI that moves your business forward.">
+<meta name="twitter:description" content="Compass maps the right AI solutions to your business — from first deployment to full transformation. Pre-built modules, deployed in days.">
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Compass AI Consulting",
+  "description": "Compass AI Consulting helps businesses identify and deploy the right AI solutions — from process automation to customer experience, data analytics, and more.",
+  "url": "https://compassai.consulting/",
+  "email": "hello@compassai.consulting",
+  "serviceType": "AI Consulting",
+  "areaServed": "Worldwide",
+  "knowsAbout": ["Artificial Intelligence", "Machine Learning", "Process Automation", "Computer Vision", "Natural Language Processing", "Data Analytics"],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "AI Solutions",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Operations Automation" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Customer Experience AI" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Data & Analytics" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Content & Marketing AI" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Computer Vision" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Voice & Speech AI" } }
+    ]
+  }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0F1A;
+    --surface:#111827;
+    --accent:#4F8EF7;
+    --accent-warm:#F7A24F;
+    --text:#F0F4FF;
+    --muted:#6B7A99;
+    --border:#1E2740;
+    --teal:#3FBFA6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Sora',sans-serif;}
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  img,svg{display:block;}
+  .container{max-width:1200px;margin:0 auto;padding:0 24px;}
+  section{padding:100px 0;}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(11,15,26,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease;
+  }
+  .nav.scrolled{border-bottom-color:var(--border);}
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 24px;max-width:1200px;margin:0 auto;
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Sora',sans-serif;font-size:18px;}
+  .logo span.muted{color:var(--muted);font-weight:400;font-size:14px;margin-left:4px;}
+  .logo .strong{font-weight:600;}
+  .logo svg{width:28px;height:28px;}
+  .nav-links{display:flex;gap:36px;align-items:center;}
+  .nav-links a{
+    font-size:14px;font-weight:500;color:var(--text);
+    position:relative;padding:4px 0;
+    transition:color .2s;
+  }
+  .nav-links a::after{
+    content:'';position:absolute;left:0;bottom:-4px;width:0;height:2px;
+    background:var(--accent);transition:width .25s ease;
+  }
+  .nav-links a:hover,.nav-links a.active{color:var(--accent);}
+  .nav-links a.active::after,.nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    background:var(--accent);color:#fff;padding:10px 22px;border-radius:999px;
+    font-size:14px;font-weight:600;white-space:nowrap;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(79,142,247,0.4);}
+  .nav-right{display:flex;align-items:center;gap:28px;}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px;}
+  .hamburger span{width:24px;height:2px;background:var(--text);display:block;border-radius:2px;}
+  .mobile-menu{
+    display:none;flex-direction:column;gap:0;
+    background:var(--surface);border-bottom:1px solid var(--border);
+  }
+  .mobile-menu.open{display:flex;}
+  .mobile-menu a{padding:16px 24px;border-bottom:1px solid var(--border);font-size:15px;font-weight:500;}
+  .mobile-menu a.cta-link{color:var(--accent);font-weight:600;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:90vh;
+    display:flex;align-items:center;
+    overflow:hidden;
+    padding:120px 0 80px;
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size:32px 32px;
+    pointer-events:none;
+    mask-image:radial-gradient(ellipse at center, rgba(0,0,0,0.9) 0%, transparent 75%);
+  }
+  .hero-compass{
+    position:absolute;
+    top:50%;left:50%;
+    transform:translate(-50%,-50%);
+    width:900px;height:900px;
+    opacity:0.06;
+    animation:rotate-compass 120s linear infinite;
+    pointer-events:none;
+  }
+  @keyframes rotate-compass{
+    from{transform:translate(-50%,-50%) rotate(0deg);}
+    to{transform:translate(-50%,-50%) rotate(360deg);}
+  }
+  .hero-content{position:relative;z-index:1;max-width:760px;}
+  .hero-content h1{
+    font-size:clamp(40px,7vw,72px);
+    font-weight:700;
+    line-height:1.1;
+    letter-spacing:-0.02em;
+  }
+  .hero-content h1 .accent-warm{color:var(--accent-warm);display:block;}
+  .hero-content p{
+    margin-top:24px;font-size:clamp(16px,2.2vw,20px);color:var(--muted);
+    max-width:560px;
+  }
+  .hero-ctas{display:flex;gap:16px;margin-top:40px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 28px;border-radius:999px;font-weight:600;font-size:15px;
+    transition:all .2s ease;cursor:pointer;border:none;font-family:'Inter',sans-serif;
+  }
+  .btn-primary{background:var(--accent);color:#fff;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(79,142,247,0.4);}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border);}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section-label{
+    color:var(--accent-warm);font-size:13px;font-weight:600;letter-spacing:0.15em;
+    margin-bottom:16px;font-family:'Inter',sans-serif;
+  }
+  .section-head{max-width:680px;margin-bottom:64px;}
+  .section-head h2{font-size:clamp(28px,4vw,42px);font-weight:700;line-height:1.25;letter-spacing:-0.01em;}
+  .section-head p{margin-top:16px;color:var(--muted);font-size:17px;}
+
+  /* fade-in on scroll */
+  .fade-in{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .fade-in.visible{opacity:1;transform:translateY(0);}
+
+  /* ---------- HOW IT WORKS ---------- */
+  .steps{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:32px;
+    position:relative;
+  }
+  .step{
+    position:relative;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:36px 28px;
+  }
+  .step-num{
+    font-family:'Sora',sans-serif;font-size:36px;font-weight:700;
+    color:var(--accent-warm);margin-bottom:16px;
+  }
+  .step h3{font-size:22px;margin-bottom:12px;}
+  .step p{color:var(--muted);font-size:15px;}
+  .step-connector{
+    position:absolute;top:50%;right:-32px;width:32px;height:2px;
+    background:var(--border);display:none;
+  }
+  @media(min-width:900px){
+    .step-connector{display:block;}
+  }
+
+  /* ---------- SOLUTION LIBRARY ---------- */
+  .solution-row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:24px;}
+  .solution-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-left:3px solid var(--teal);
+    border-radius:12px;
+    padding:28px 24px;
+    transition:transform .25s ease, border-color .25s ease;
+  }
+  .solution-card.warm{border-left-color:var(--accent-warm);}
+  .solution-card:hover{transform:translateY(-6px);border-color:var(--accent);}
+  .solution-card .cat-label{
+    font-size:12px;font-weight:600;letter-spacing:0.1em;color:var(--muted);
+    text-transform:uppercase;margin-bottom:8px;
+  }
+  .solution-card h4{font-size:20px;margin-bottom:16px;}
+  .solution-card ul{margin-bottom:18px;}
+  .solution-card li{
+    font-size:14px;color:var(--muted);padding-left:18px;position:relative;margin-bottom:6px;
+  }
+  .solution-card li::before{
+    content:'';position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;
+    background:var(--accent);
+  }
+  .solution-card .learn-more{font-size:14px;font-weight:600;color:var(--accent);}
+
+  /* ---------- QUIZ ---------- */
+  .quiz-section{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+  .quiz-card{
+    max-width:680px;margin:0 auto;
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:48px;
+    position:relative;
+    overflow:hidden;
+  }
+  .quiz-progress-track{
+    width:100%;height:6px;background:var(--border);border-radius:999px;overflow:hidden;margin-bottom:36px;
+  }
+  .quiz-progress-fill{
+    height:100%;background:var(--accent);border-radius:999px;
+    transition:width .4s ease;width:25%;
+  }
+  .quiz-step-label{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:0.1em;margin-bottom:8px;}
+  .quiz-question{font-size:clamp(20px,3vw,26px);font-weight:700;margin-bottom:28px;font-family:'Sora',sans-serif;}
+  .quiz-options{display:flex;flex-direction:column;gap:12px;}
+  .quiz-option{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:16px 20px;
+    font-size:15px;font-weight:500;color:var(--text);
+    cursor:pointer;text-align:left;
+    transition:all .2s ease;
+    font-family:'Inter',sans-serif;
+    width:100%;
+  }
+  .quiz-option:hover{border-color:var(--accent);background:rgba(79,142,247,0.06);}
+  .quiz-option.selected{border-color:var(--accent);background:rgba(79,142,247,0.12);color:var(--accent);}
+  .quiz-nav{display:flex;justify-content:space-between;margin-top:32px;align-items:center;}
+  .quiz-back{
+    color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;background:none;border:none;
+    font-family:'Inter',sans-serif;
+  }
+  .quiz-back:hover{color:var(--text);}
+  .quiz-back[disabled]{opacity:0;pointer-events:none;}
+
+  .quiz-step-content{
+    animation:slide-in .4s ease;
+  }
+  @keyframes slide-in{
+    from{opacity:0;transform:translateX(20px);}
+    to{opacity:1;transform:translateX(0);}
+  }
+
+  .results-card{animation:slide-in .5s ease;}
+  .results-card .results-eyebrow{font-size:13px;font-weight:600;letter-spacing:0.1em;color:var(--accent-warm);margin-bottom:10px;}
+  .results-card h3{font-size:clamp(22px,3vw,28px);margin-bottom:24px;font-family:'Sora',sans-serif;}
+  .result-module{
+    background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);
+    border-radius:10px;padding:18px 20px;margin-bottom:14px;
+  }
+  .result-module .rm-cat{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;font-weight:600;margin-bottom:4px;}
+  .result-module .rm-name{font-size:17px;font-weight:700;margin-bottom:4px;font-family:'Sora',sans-serif;}
+  .result-module .rm-desc{font-size:14px;color:var(--muted);}
+  .results-actions{display:flex;gap:20px;align-items:center;margin-top:28px;flex-wrap:wrap;}
+  .retake-link{font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;background:none;border:none;font-family:'Inter',sans-serif;}
+  .retake-link:hover{color:var(--text);}
+
+  /* ---------- INDUSTRIES ---------- */
+  .industries-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .industry-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:14px;
+    padding:32px 24px;transition:transform .25s ease, border-color .25s ease;
+  }
+  .industry-card:hover{transform:translateY(-4px);border-color:var(--accent);}
+  .industry-icon{font-size:32px;margin-bottom:16px;}
+  .industry-card h4{font-size:19px;margin-bottom:8px;}
+  .industry-card p{color:var(--muted);font-size:14px;}
+
+  /* ---------- WHY COMPASS ---------- */
+  .why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  .why-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:14px;
+    padding:32px;
+  }
+  .why-card h4{font-size:19px;margin-bottom:10px;color:var(--accent);}
+  .why-card p{color:var(--muted);font-size:15px;}
+
+  /* ---------- CONTACT ---------- */
+  .contact-section{text-align:center;}
+  .contact-section .section-head{margin:0 auto 48px;text-align:center;}
+  .contact-form{
+    max-width:560px;margin:0 auto;text-align:left;
+    background:var(--surface);border:1px solid var(--border);border-radius:16px;
+    padding:40px;
+  }
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+  .form-group{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+  .form-group label{font-size:13px;font-weight:600;color:var(--muted);}
+  .form-group input,.form-group textarea{
+    background:var(--bg);border:1px solid var(--border);border-radius:8px;
+    padding:12px 14px;color:var(--text);font-family:'Inter',sans-serif;font-size:15px;
+    transition:border-color .2s;
+  }
+  .form-group input:focus,.form-group textarea:focus{outline:none;border-color:var(--accent);}
+  .form-group textarea{resize:vertical;min-height:100px;}
+  .form-submit{width:100%;margin-top:8px;}
+  .trust-badges{display:flex;justify-content:center;gap:16px;margin-top:32px;flex-wrap:wrap;}
+  .trust-badge{
+    font-size:13px;color:var(--muted);background:var(--surface);border:1px solid var(--border);
+    padding:8px 16px;border-radius:999px;
+  }
+  .form-success{
+    text-align:center;padding:40px 20px;
+  }
+  .form-success .check{font-size:48px;margin-bottom:16px;}
+  .form-success h3{font-size:22px;margin-bottom:8px;}
+  .form-success p{color:var(--muted);}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--surface);border-top:1px solid var(--border);padding:64px 0 0;}
+  .footer-grid{
+    display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;padding-bottom:48px;
+  }
+  .footer-brand .logo{margin-bottom:16px;}
+  .footer-brand p{color:var(--muted);font-size:14px;max-width:240px;}
+  .footer-col h5{font-size:14px;margin-bottom:18px;color:var(--text);letter-spacing:0.05em;}
+  .footer-col ul li{margin-bottom:12px;}
+  .footer-col ul li a{color:var(--muted);font-size:14px;transition:color .2s;}
+  .footer-col ul li a:hover{color:var(--accent);}
+  .footer-bottom{
+    border-top:1px solid var(--border);padding:24px 0;text-align:center;
+    color:var(--muted);font-size:13px;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:900px){
+    .nav-links{display:none;}
+    .nav-cta{display:none;}
+    .hamburger{display:flex;}
+    .steps{grid-template-columns:1fr;}
+    .solution-row{grid-template-columns:repeat(2,1fr);}
+    .industries-grid{grid-template-columns:repeat(2,1fr);}
+    .why-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr;gap:32px;}
+    .footer-brand{grid-column:1 / -1;}
+  }
+  @media(max-width:600px){
+    section{padding:64px 0;}
+    .solution-row{grid-template-columns:1fr;}
+    .industries-grid{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .quiz-card{padding:28px 20px;}
+    .footer-grid{grid-template-columns:1fr;}
+    .hero-compass{width:600px;height:600px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="#" class="logo" aria-label="Compass AI Consulting — Home">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+        <circle cx="50" cy="50" r="46" fill="none" stroke="#4F8EF7" stroke-width="3"/>
+        <circle cx="50" cy="50" r="3" fill="#F7A24F"/>
+        <path d="M50 8 L58 50 L50 92 L42 50 Z" fill="#4F8EF7"/>
+        <path d="M8 50 L50 42 L92 50 L50 58 Z" fill="#F7A24F" opacity="0.7"/>
+      </svg>
+      <span class="strong">Compass</span><span class="muted">AI Consulting</span>
+    </a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#solutions" class="nav-link">Solutions</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#industries" class="nav-link">Industries</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+      <a href="#finder" class="nav-cta">Find My Solution →</a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#solutions">Solutions</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#industries">Industries</a>
+    <a href="#contact">Contact</a>
+    <a href="#finder" class="cta-link">Find My Solution →</a>
+  </div>
+</nav>
+
+<main>
+<!-- ============ HERO ============ -->
+<header class="hero" id="hero">
+  <svg class="hero-compass" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+    <circle cx="100" cy="100" r="98" fill="none" stroke="#F0F4FF" stroke-width="1"/>
+    <circle cx="100" cy="100" r="80" fill="none" stroke="#F0F4FF" stroke-width="1"/>
+    <g stroke="#F0F4FF" stroke-width="1">
+      <line x1="100" y1="2" x2="100" y2="18"/>
+      <line x1="100" y1="182" x2="100" y2="198"/>
+      <line x1="2" y1="100" x2="18" y2="100"/>
+      <line x1="182" y1="100" x2="198" y2="100"/>
+      <line x1="29" y1="29" x2="40" y2="40"/>
+      <line x1="171" y1="29" x2="160" y2="40"/>
+      <line x1="29" y1="171" x2="40" y2="160"/>
+      <line x1="171" y1="171" x2="160" y2="160"/>
+    </g>
+    <path d="M100 20 L115 100 L100 180 L85 100 Z" fill="#F0F4FF"/>
+    <path d="M20 100 L100 85 L180 100 L100 115 Z" fill="#F0F4FF" opacity="0.6"/>
+    <circle cx="100" cy="100" r="5" fill="#F0F4FF"/>
+    <text x="100" y="40" text-anchor="middle" fill="#F0F4FF" font-size="14" font-family="Sora">N</text>
+    <text x="100" y="168" text-anchor="middle" fill="#F0F4FF" font-size="14" font-family="Sora">S</text>
+    <text x="22" y="105" text-anchor="middle" fill="#F0F4FF" font-size="14" font-family="Sora">W</text>
+    <text x="178" y="105" text-anchor="middle" fill="#F0F4FF" font-size="14" font-family="Sora">E</text>
+  </svg>
+  <div class="container">
+    <div class="hero-content">
+      <h1>AI that moves your business <span class="accent-warm">forward.</span></h1>
+      <p>Compass maps the right AI solutions to your business — from first deployment to full transformation.</p>
+      <div class="hero-ctas">
+        <a href="#finder" class="btn btn-primary">Find My Solution</a>
+        <a href="#solutions" class="btn btn-ghost">Explore Solutions</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how-it-works" aria-label="How it works">
+  <div class="container">
+    <div class="section-head fade-in">
+      <div class="section-label">THE PROCESS</div>
+      <h2>From discovery to deployment in weeks, not months.</h2>
+    </div>
+    <div class="steps">
+      <div class="step fade-in">
+        <div class="step-num">01</div>
+        <h3>Discover</h3>
+        <p>We audit your business, map your pain points, and identify where AI will move the needle fastest.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step fade-in">
+        <div class="step-num">02</div>
+        <h3>Deploy</h3>
+        <p>We configure and integrate pre-built AI modules tailored to your stack and your team.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step fade-in">
+        <div class="step-num">03</div>
+        <h3>Optimize</h3>
+        <p>We monitor, tune, and expand your AI footprint as your business grows.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOLUTION LIBRARY ============ -->
+<section id="solutions" aria-label="Solutions">
+  <div class="container">
+    <div class="section-head fade-in">
+      <div class="section-label">SOLUTIONS</div>
+      <h2>A full library of AI modules, ready to deploy.</h2>
+      <p>Mix and match from our solution catalog. Every module is pre-built, integration-tested, and deployable in days.</p>
+    </div>
+
+    <div class="solution-row fade-in">
+      <div class="solution-card">
+        <div class="cat-label">Core · Operations</div>
+        <h4>Operations</h4>
+        <ul>
+          <li>Process automation</li>
+          <li>Scheduling</li>
+          <li>Document extraction</li>
+        </ul>
+        <a href="#" class="learn-more">Learn more →</a>
+      </div>
+      <div class="solution-card">
+        <div class="cat-label">Core · CX</div>
+        <h4>Customer Experience</h4>
+        <ul>
+          <li>AI chatbot</li>
+          <li>Lead qualification</li>
+          <li>Personalization</li>
+        </ul>
+        <a href="#" class="learn-more">Learn more →</a>
+      </div>
+      <div class="solution-card">
+        <div class="cat-label">Core · Data</div>
+        <h4>Data &amp; Analytics</h4>
+        <ul>
+          <li>Dashboards</li>
+          <li>Forecasting</li>
+          <li>Anomaly detection</li>
+        </ul>
+        <a href="#" class="learn-more">Learn more →</a>
+      </div>
+      <div class="solution-card">
+        <div class="cat-label">Core · Marketing</div>
+        <h4>Content &amp; Marketing</h4>
+        <ul>
+          <li>Copy generation</li>
+          <li>SEO</li>
+          <li>Ad creative</li>
+        </ul>
+        <a href="#" class="learn-more">Learn more →</a>
+      </div>
+    </div>
+
+    <div class="solution-row fade-in">
+      <div class="solution-card warm">
+        <div class="cat-label">Specialty · Workforce</div>
+        <h4>Workforce</h4>
+        <ul>
+          <li>Internal knowledge base</li>
+          <li>Onboarding assistant</li>
+          <li>Meeting summaries</li>
+        </ul>
+        <a href="#" class="learn-more">Learn more →</a>
+      </div>
+      <div class="solution-card warm">
+        <div class="cat-label">Specialty · Integrations</div>
+        <h4>Integrations</h4>
+        <ul>
+          <li>CRM / ERP connectors</li>
+          <li>API middleware</li>
+          <li>Data pipelines</li>
+        </ul>
+        <a href="#" class="learn-more">Learn more →</a>
+      </div>
+      <div class="solution-card warm">
+        <div class="cat-label">Specialty · Vision</div>
+        <h4>Computer Vision</h4>
+        <ul>
+          <li>Camera monitoring</li>
+          <li>Quality inspection</li>
+          <li>Object detection</li>
+        </ul>
+        <a href="#" class="learn-more">Learn more →</a>
+      </div>
+      <div class="solution-card warm">
+        <div class="cat-label">Specialty · Voice</div>
+        <h4>Voice &amp; Speech</h4>
+        <ul>
+          <li>Call transcription</li>
+          <li>IVR automation</li>
+          <li>Voice assistants</li>
+        </ul>
+        <a href="#" class="learn-more">Learn more →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOLUTION FINDER (QUIZ) ============ -->
+<section class="quiz-section" id="finder" aria-label="Solution finder quiz">
+  <div class="container">
+    <div class="section-head fade-in" style="text-align:center;margin:0 auto 48px;">
+      <h2>Not sure where to start?</h2>
+      <p>Answer 4 quick questions and we'll map the right AI modules for your business.</p>
+    </div>
+
+    <div class="quiz-card fade-in">
+      <div class="quiz-progress-track">
+        <div class="quiz-progress-fill" id="progress-fill"></div>
+      </div>
+      <div id="quiz-body"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INDUSTRIES ============ -->
+<section id="industries" aria-label="Industries we serve">
+  <div class="container">
+    <div class="section-head fade-in">
+      <h2>Built for the way your industry actually works.</h2>
+    </div>
+    <div class="industries-grid">
+      <div class="industry-card fade-in">
+        <div class="industry-icon">🛍️</div>
+        <h4>Retail</h4>
+        <p>Shelf intelligence, loss prevention, customer personalization</p>
+      </div>
+      <div class="industry-card fade-in">
+        <div class="industry-icon">📦</div>
+        <h4>Logistics</h4>
+        <p>Route optimization, document automation, demand forecasting</p>
+      </div>
+      <div class="industry-card fade-in">
+        <div class="industry-icon">🏥</div>
+        <h4>Healthcare</h4>
+        <p>Patient intake, scheduling AI, compliance documentation</p>
+      </div>
+      <div class="industry-card fade-in">
+        <div class="industry-icon">💼</div>
+        <h4>Professional Services</h4>
+        <p>Proposal generation, knowledge management, client insights</p>
+      </div>
+      <div class="industry-card fade-in">
+        <div class="industry-icon">🏨</div>
+        <h4>Hospitality</h4>
+        <p>Reservation AI, guest experience, inventory management</p>
+      </div>
+      <div class="industry-card fade-in">
+        <div class="industry-icon">🏭</div>
+        <h4>Manufacturing</h4>
+        <p>Quality inspection, predictive maintenance, workflow automation</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY COMPASS ============ -->
+<section id="why" aria-label="Why Compass">
+  <div class="container">
+    <div class="section-head fade-in">
+      <h2>Why businesses choose Compass.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-in">
+        <h4>Pre-built, not prototype</h4>
+        <p>Our modules are production-ready and integration-tested. You're not a guinea pig.</p>
+      </div>
+      <div class="why-card fade-in">
+        <h4>Vertical expertise</h4>
+        <p>We've mapped AI solutions to real industry workflows — not generic use cases.</p>
+      </div>
+      <div class="why-card fade-in">
+        <h4>Transparent ROI</h4>
+        <p>Every engagement is tied to measurable outcomes. We show our work.</p>
+      </div>
+      <div class="why-card fade-in">
+        <h4>Scales with you</h4>
+        <p>Start with one module. Expand as you grow. No locked-in contracts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA / CONTACT ============ -->
+<section class="contact-section" id="contact" aria-label="Contact us">
+  <div class="container">
+    <div class="section-head fade-in">
+      <h2>Ready to find your direction?</h2>
+      <p>Book a free 30-minute discovery call. We'll map out which AI solutions fit your business — no pressure, no jargon.</p>
+    </div>
+
+    <div class="fade-in">
+      <form class="contact-form" id="contact-form">
+        <div id="form-fields">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+              <label for="company">Company</label>
+              <input type="text" id="company" name="company" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="form-group">
+            <label for="challenge">What's your biggest challenge?</label>
+            <textarea id="challenge" name="challenge" placeholder="Tell us what's slowing your team down..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary form-submit">Book My Discovery Call</button>
+        </div>
+        <div class="form-success" id="form-success" style="display:none;">
+          <div class="check">✓</div>
+          <h3>Thanks — we'll be in touch shortly.</h3>
+          <p>Keep an eye on your inbox for a scheduling link within one business day.</p>
+        </div>
+      </form>
+
+      <div class="trust-badges">
+        <span class="trust-badge">Free discovery call</span>
+        <span class="trust-badge">No commitment required</span>
+        <span class="trust-badge">Results in weeks</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo" aria-label="Compass AI Consulting — Home">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="28" height="28" role="img" aria-hidden="true">
+            <circle cx="50" cy="50" r="46" fill="none" stroke="#4F8EF7" stroke-width="3"/>
+            <circle cx="50" cy="50" r="3" fill="#F7A24F"/>
+            <path d="M50 8 L58 50 L50 92 L42 50 Z" fill="#4F8EF7"/>
+            <path d="M8 50 L50 42 L92 50 L50 58 Z" fill="#F7A24F" opacity="0.7"/>
+          </svg>
+          <span class="strong">Compass</span><span class="muted">AI Consulting</span>
+        </a>
+        <p>AI solutions that move businesses forward.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Solutions</h5>
+        <ul>
+          <li><a href="#solutions">Operations</a></li>
+          <li><a href="#solutions">Customer Experience</a></li>
+          <li><a href="#solutions">Data &amp; Analytics</a></li>
+          <li><a href="#solutions">Content &amp; Marketing</a></li>
+          <li><a href="#solutions">Integrations</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#hero">About</a></li>
+          <li><a href="#how-it-works">Process</a></li>
+          <li><a href="#industries">Industries</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Connect</h5>
+        <ul>
+          <li><a href="mailto:hello@compassai.consulting">hello@compassai.consulting</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 Compass AI Consulting. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================= NAV ================= */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 10);
+});
+
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+hamburger.addEventListener('click', () => {
+  mobileMenu.classList.toggle('open');
+});
+mobileMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => mobileMenu.classList.remove('open'));
+});
+
+/* ================= ACTIVE NAV LINK ON SCROLL ================= */
+const navLinks = document.querySelectorAll('.nav-link');
+const sectionIds = ['solutions','how-it-works','industries','contact'];
+const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
+
+const navObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+      });
+    }
+  });
+}, { rootMargin: '-40% 0px -50% 0px' });
+
+sections.forEach(sec => navObserver.observe(sec));
+
+/* ================= FADE-IN ON SCROLL ================= */
+const fadeEls = document.querySelectorAll('.fade-in');
+const fadeObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      fadeObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+fadeEls.forEach(el => fadeObserver.observe(el));
+
+/* ================= QUIZ ================= */
+const quizData = [
+  {
+    label: 'STEP 1 OF 4',
+    question: 'What best describes your business?',
+    key: 'industry',
+    options: [
+      'Retail & E-commerce',
+      'Logistics & Supply Chain',
+      'Healthcare & Wellness',
+      'Professional Services',
+      'Hospitality & Food Service',
+      'Other'
+    ]
+  },
+  {
+    label: 'STEP 2 OF 4',
+    question: "What's your biggest operational challenge?",
+    key: 'challenge',
+    options: [
+      'Too much manual work / repetitive tasks',
+      'Difficulty understanding our data',
+      'Customer service bottlenecks',
+      'Hard to scale content or marketing',
+      'Disconnected tools and systems',
+      'Finding and retaining good staff'
+    ]
+  },
+  {
+    label: 'STEP 3 OF 4',
+    question: "What's your team size?",
+    key: 'size',
+    options: [
+      '1–10 people',
+      '11–50 people',
+      '51–200 people',
+      '200+ people'
+    ]
+  },
+  {
+    label: 'STEP 4 OF 4',
+    question: 'What outcome matters most right now?',
+    key: 'outcome',
+    options: [
+      'Cut operational costs',
+      'Grow revenue',
+      'Improve customer satisfaction',
+      'Make better decisions with data',
+      'Move faster / do more with less'
+    ]
+  }
+];
+
+// Solution module library for recommendations
+const modules = {
+  'process-automation': { cat: 'Operations', name: 'Process Automation', desc: 'Eliminate repetitive manual work with automated workflows for scheduling, document handling, and approvals.' },
+  'doc-extraction': { cat: 'Operations', name: 'Document Extraction', desc: 'Automatically pull structured data from invoices, forms, and contracts — no manual entry required.' },
+  'chatbot': { cat: 'Customer Experience', name: 'AI Chatbot', desc: 'Resolve common customer questions instantly and route complex issues to the right person.' },
+  'lead-qualification': { cat: 'Customer Experience', name: 'Lead Qualification', desc: 'Automatically score and route inbound leads so your team focuses on the ones most likely to close.' },
+  'personalization': { cat: 'Customer Experience', name: 'Personalization Engine', desc: 'Tailor offers, content, and recommendations to each customer in real time.' },
+  'dashboards': { cat: 'Data & Analytics', name: 'Unified Dashboards', desc: 'Bring your scattered data into one clear view so decisions are based on facts, not guesses.' },
+  'forecasting': { cat: 'Data & Analytics', name: 'Demand Forecasting', desc: 'Predict demand, staffing needs, or inventory levels with models trained on your own data.' },
+  'anomaly-detection': { cat: 'Data & Analytics', name: 'Anomaly Detection', desc: 'Catch unusual patterns in transactions, operations, or systems before they become problems.' },
+  'copy-generation': { cat: 'Content & Marketing', name: 'Copy Generation', desc: 'Produce on-brand marketing copy, product descriptions, and campaigns at scale.' },
+  'seo': { cat: 'Content & Marketing', name: 'SEO Optimization', desc: 'Identify content gaps and optimize pages to capture more organic search traffic.' },
+  'ad-creative': { cat: 'Content & Marketing', name: 'Ad Creative Generator', desc: 'Generate and test variations of ad copy and creative across channels automatically.' },
+  'knowledge-base': { cat: 'Workforce', name: 'Internal Knowledge Base', desc: 'Give your team instant, AI-powered answers to internal questions — no more digging through docs.' },
+  'onboarding': { cat: 'Workforce', name: 'Onboarding Assistant', desc: 'Get new hires up to speed faster with an AI guide that answers questions and tracks progress.' },
+  'meeting-summaries': { cat: 'Workforce', name: 'Meeting Summaries', desc: 'Automatically capture notes, decisions, and action items from every meeting.' },
+  'crm-connectors': { cat: 'Integrations', name: 'CRM / ERP Connectors', desc: 'Connect your AI tools directly to the systems you already run your business on.' },
+  'data-pipelines': { cat: 'Integrations', name: 'Data Pipelines', desc: 'Move and transform data automatically between your tools, in real time.' },
+  'camera-monitoring': { cat: 'Computer Vision', name: 'Camera Monitoring', desc: 'Monitor locations, shelves, or production lines automatically with computer vision.' },
+  'quality-inspection': { cat: 'Computer Vision', name: 'Quality Inspection', desc: 'Catch defects and inconsistencies on the line automatically, before they reach customers.' },
+  'call-transcription': { cat: 'Voice & Speech', name: 'Call Transcription', desc: 'Automatically transcribe and analyze customer calls for quality, training, and insight.' },
+  'ivr': { cat: 'Voice & Speech', name: 'IVR Automation', desc: 'Handle routine phone requests automatically with a natural-sounding voice assistant.' }
+};
+
+// Scoring map: each answer adds weight to certain modules
+const scoringMap = {
+  industry: {
+    'Retail & E-commerce': { 'personalization': 2, 'forecasting': 2, 'camera-monitoring': 1, 'chatbot': 1 },
+    'Logistics & Supply Chain': { 'forecasting': 2, 'doc-extraction': 2, 'data-pipelines': 1, 'anomaly-detection': 1 },
+    'Healthcare & Wellness': { 'doc-extraction': 2, 'process-automation': 2, 'knowledge-base': 1, 'chatbot': 1 },
+    'Professional Services': { 'knowledge-base': 2, 'copy-generation': 1, 'dashboards': 1, 'lead-qualification': 1 },
+    'Hospitality & Food Service': { 'chatbot': 2, 'forecasting': 1, 'personalization': 1, 'process-automation': 1 },
+    'Other': { 'dashboards': 1, 'process-automation': 1, 'chatbot': 1 }
+  },
+  challenge: {
+    'Too much manual work / repetitive tasks': { 'process-automation': 3, 'doc-extraction': 2, 'meeting-summaries': 1 },
+    'Difficulty understanding our data': { 'dashboards': 3, 'forecasting': 2, 'anomaly-detection': 2 },
+    'Customer service bottlenecks': { 'chatbot': 3, 'ivr': 2, 'lead-qualification': 1 },
+    'Hard to scale content or marketing': { 'copy-generation': 3, 'seo': 2, 'ad-creative': 2 },
+    'Disconnected tools and systems': { 'crm-connectors': 3, 'data-pipelines': 2, 'process-automation': 1 },
+    'Finding and retaining good staff': { 'onboarding': 3, 'knowledge-base': 2, 'meeting-summaries': 1 }
+  },
+  size: {
+    '1–10 people': { 'chatbot': 1, 'process-automation': 1, 'copy-generation': 1 },
+    '11–50 people': { 'knowledge-base': 1, 'crm-connectors': 1, 'dashboards': 1 },
+    '51–200 people': { 'data-pipelines': 1, 'dashboards': 1, 'onboarding': 1 },
+    '200+ people': { 'data-pipelines': 1, 'anomaly-detection': 1, 'quality-inspection': 1 }
+  },
+  outcome: {
+    'Cut operational costs': { 'process-automation': 2, 'doc-extraction': 1, 'ivr': 1 },
+    'Grow revenue': { 'lead-qualification': 2, 'personalization': 1, 'ad-creative': 1 },
+    'Improve customer satisfaction': { 'chatbot': 2, 'personalization': 1, 'call-transcription': 1 },
+    'Make better decisions with data': { 'dashboards': 2, 'forecasting': 1, 'anomaly-detection': 1 },
+    'Move faster / do more with less': { 'process-automation': 2, 'knowledge-base': 1, 'data-pipelines': 1 }
+  }
+};
+
+let quizState = { step: 0, answers: {} };
+
+const quizBody = document.getElementById('quiz-body');
+const progressFill = document.getElementById('progress-fill');
+
+function renderQuiz() {
+  const step = quizState.step;
+
+  if (step < quizData.length) {
+    const q = quizData[step];
+    progressFill.style.width = ((step + 1) / (quizData.length + 1) * 100) + '%';
+
+    quizBody.innerHTML = `
+      <div class="quiz-step-content" key="${step}">
+        <div class="quiz-step-label">${q.label}</div>
+        <div class="quiz-question">${q.question}</div>
+        <div class="quiz-options">
+          ${q.options.map(opt => `
+            <button class="quiz-option ${quizState.answers[q.key] === opt ? 'selected' : ''}" data-key="${q.key}" data-value="${opt}">
+              ${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div class="quiz-nav">
+          <button class="quiz-back" id="quiz-back" ${step === 0 ? 'disabled' : ''}>← Back</button>
+          <div></div>
+        </div>
+      </div>
+    `;
+
+    quizBody.querySelectorAll('.quiz-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.key;
+        const value = btn.dataset.value;
+        quizState.answers[key] = value;
+        quizState.step += 1;
+        renderQuiz();
+      });
+    });
+
+    const backBtn = document.getElementById('quiz-back');
+    backBtn.addEventListener('click', () => {
+      if (quizState.step > 0) {
+        quizState.step -= 1;
+        renderQuiz();
+      }
+    });
+  } else {
+    progressFill.style.width = '100%';
+    renderResults();
+  }
+}
+
+function getRecommendations() {
+  const scores = {};
+  Object.keys(quizState.answers).forEach(key => {
+    const answer = quizState.answers[key];
+    const map = scoringMap[key] && scoringMap[key][answer];
+    if (map) {
+      Object.keys(map).forEach(modKey => {
+        scores[modKey] = (scores[modKey] || 0) + map[modKey];
+      });
+    }
+  });
+
+  return Object.keys(scores)
+    .sort((a, b) => scores[b] - scores[a])
+    .slice(0, 3)
+    .map(key => modules[key]);
+}
+
+function renderResults() {
+  const recs = getRecommendations();
+  const industry = quizState.answers.industry || 'your business';
+
+  quizBody.innerHTML = `
+    <div class="results-card">
+      <div class="results-eyebrow">YOUR AI ROADMAP</div>
+      <h3>Here's your recommended AI stack for ${industry.toLowerCase()}:</h3>
+      ${recs.map(m => `
+        <div class="result-module">
+          <div class="rm-cat">${m.cat}</div>
+          <div class="rm-name">${m.name}</div>
+          <div class="rm-desc">${m.desc}</div>
+        </div>
+      `).join('')}
+      <div class="results-actions">
+        <a href="#contact" class="btn btn-primary" id="results-cta">Talk to an Expert</a>
+        <button class="retake-link" id="retake-quiz">Retake quiz</button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('retake-quiz').addEventListener('click', () => {
+    quizState = { step: 0, answers: {} };
+    renderQuiz();
+  });
+}
+
+renderQuiz();
+
+/* ================= CONTACT FORM ================= */
+const contactForm = document.getElementById('contact-form');
+const formFields = document.getElementById('form-fields');
+const formSuccess = document.getElementById('form-success');
+
+contactForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  formFields.style.display = 'none';
+  formSuccess.style.display = 'block';
+});
+</script>
+
+</body>
+</html>
