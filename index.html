@@ -240,7 +240,82 @@
     content:'';position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;
     background:var(--accent);
   }
-  .solution-card .learn-more{font-size:14px;font-weight:600;color:var(--accent);}
+  .solution-card .learn-more{
+    font-size:14px;font-weight:600;color:var(--accent);
+    background:none;border:none;cursor:pointer;padding:0;font-family:'Inter',sans-serif;
+    transition:color .2s;
+  }
+  .solution-card .learn-more:hover{color:#7AABFF;}
+
+  /* ---------- SOLUTION MODAL ---------- */
+  .modal-overlay{
+    position:fixed;inset:0;z-index:200;
+    background:rgba(0,0,0,0.7);
+    backdrop-filter:blur(6px);
+    display:none;align-items:center;justify-content:center;
+    padding:24px;
+    opacity:0;
+    transition:opacity .3s ease;
+  }
+  .modal-overlay.open{display:flex;opacity:1;}
+  .modal-overlay.fade-out{opacity:0;}
+  .modal{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:20px;
+    max-width:720px;width:100%;
+    max-height:85vh;
+    overflow-y:auto;
+    padding:48px;
+    position:relative;
+    animation:modal-in .35s ease;
+  }
+  @keyframes modal-in{
+    from{opacity:0;transform:translateY(16px) scale(0.97);}
+    to{opacity:1;transform:translateY(0) scale(1);}
+  }
+  .modal-close{
+    position:absolute;top:20px;right:20px;
+    width:36px;height:36px;border-radius:50%;
+    background:var(--bg);border:1px solid var(--border);
+    color:var(--muted);font-size:18px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:border-color .2s, color .2s;
+  }
+  .modal-close:hover{border-color:var(--accent);color:var(--text);}
+  .modal-tier{
+    font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  .modal-tier.core{color:var(--teal);}
+  .modal-tier.specialty{color:var(--accent-warm);}
+  .modal h2{font-size:28px;margin-bottom:8px;}
+  .modal-tagline{color:var(--muted);font-size:16px;margin-bottom:32px;}
+  .modal-section-label{
+    font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:16px;
+  }
+  .modal-modules{margin-bottom:36px;}
+  .modal-module{
+    background:var(--bg);border:1px solid var(--border);border-radius:12px;
+    padding:20px;margin-bottom:12px;
+  }
+  .modal-module h4{font-size:17px;margin-bottom:6px;}
+  .modal-module p{font-size:14px;color:var(--muted);line-height:1.6;}
+  .modal-how{margin-bottom:36px;}
+  .modal-how ul{display:flex;flex-direction:column;gap:12px;}
+  .modal-how li{
+    font-size:15px;color:var(--muted);padding-left:24px;position:relative;
+  }
+  .modal-how li::before{
+    content:'';position:absolute;left:0;top:8px;width:8px;height:8px;
+    border-radius:50%;border:2px solid var(--accent);
+  }
+  .modal-cta-row{display:flex;gap:16px;flex-wrap:wrap;}
+  @media(max-width:600px){
+    .modal{padding:28px 20px;}
+    .modal h2{font-size:22px;}
+  }
 
   /* ---------- QUIZ ---------- */
   .quiz-section{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
@@ -507,7 +582,7 @@
     </div>
 
     <div class="solution-row fade-in">
-      <div class="solution-card">
+      <div class="solution-card" data-solution="operations">
         <div class="cat-label">Core · Operations</div>
         <h4>Operations</h4>
         <ul>
@@ -515,9 +590,9 @@
           <li>Scheduling</li>
           <li>Document extraction</li>
         </ul>
-        <a href="#" class="learn-more">Learn more →</a>
+        <button class="learn-more" data-solution="operations">Learn more →</button>
       </div>
-      <div class="solution-card">
+      <div class="solution-card" data-solution="customer-experience">
         <div class="cat-label">Core · CX</div>
         <h4>Customer Experience</h4>
         <ul>
@@ -525,9 +600,9 @@
           <li>Lead qualification</li>
           <li>Personalization</li>
         </ul>
-        <a href="#" class="learn-more">Learn more →</a>
+        <button class="learn-more" data-solution="customer-experience">Learn more →</button>
       </div>
-      <div class="solution-card">
+      <div class="solution-card" data-solution="data-analytics">
         <div class="cat-label">Core · Data</div>
         <h4>Data &amp; Analytics</h4>
         <ul>
@@ -535,9 +610,9 @@
           <li>Forecasting</li>
           <li>Anomaly detection</li>
         </ul>
-        <a href="#" class="learn-more">Learn more →</a>
+        <button class="learn-more" data-solution="data-analytics">Learn more →</button>
       </div>
-      <div class="solution-card">
+      <div class="solution-card" data-solution="content-marketing">
         <div class="cat-label">Core · Marketing</div>
         <h4>Content &amp; Marketing</h4>
         <ul>
@@ -545,12 +620,12 @@
           <li>SEO</li>
           <li>Ad creative</li>
         </ul>
-        <a href="#" class="learn-more">Learn more →</a>
+        <button class="learn-more" data-solution="content-marketing">Learn more →</button>
       </div>
     </div>
 
     <div class="solution-row fade-in">
-      <div class="solution-card warm">
+      <div class="solution-card warm" data-solution="workforce">
         <div class="cat-label">Specialty · Workforce</div>
         <h4>Workforce</h4>
         <ul>
@@ -558,9 +633,9 @@
           <li>Onboarding assistant</li>
           <li>Meeting summaries</li>
         </ul>
-        <a href="#" class="learn-more">Learn more →</a>
+        <button class="learn-more" data-solution="workforce">Learn more →</button>
       </div>
-      <div class="solution-card warm">
+      <div class="solution-card warm" data-solution="integrations">
         <div class="cat-label">Specialty · Integrations</div>
         <h4>Integrations</h4>
         <ul>
@@ -568,9 +643,9 @@
           <li>API middleware</li>
           <li>Data pipelines</li>
         </ul>
-        <a href="#" class="learn-more">Learn more →</a>
+        <button class="learn-more" data-solution="integrations">Learn more →</button>
       </div>
-      <div class="solution-card warm">
+      <div class="solution-card warm" data-solution="computer-vision">
         <div class="cat-label">Specialty · Vision</div>
         <h4>Computer Vision</h4>
         <ul>
@@ -578,9 +653,9 @@
           <li>Quality inspection</li>
           <li>Object detection</li>
         </ul>
-        <a href="#" class="learn-more">Learn more →</a>
+        <button class="learn-more" data-solution="computer-vision">Learn more →</button>
       </div>
-      <div class="solution-card warm">
+      <div class="solution-card warm" data-solution="voice-speech">
         <div class="cat-label">Specialty · Voice</div>
         <h4>Voice &amp; Speech</h4>
         <ul>
@@ -588,7 +663,7 @@
           <li>IVR automation</li>
           <li>Voice assistants</li>
         </ul>
-        <a href="#" class="learn-more">Learn more →</a>
+        <button class="learn-more" data-solution="voice-speech">Learn more →</button>
       </div>
     </div>
   </div>
@@ -727,6 +802,14 @@
 </section>
 
 </main>
+
+<!-- ============ SOLUTION MODAL ============ -->
+<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-label="Solution details">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
 
 <!-- ============ FOOTER ============ -->
 <footer role="contentinfo">
@@ -1042,6 +1125,217 @@ contactForm.addEventListener('submit', (e) => {
   e.preventDefault();
   formFields.style.display = 'none';
   formSuccess.style.display = 'block';
+});
+
+/* ================= SOLUTION MODAL ================= */
+const solutionDetails = {
+  'operations': {
+    tier: 'core',
+    tierLabel: 'Core Module',
+    title: 'Operations',
+    tagline: 'Eliminate manual busywork so your team can focus on work that actually moves the business.',
+    modules: [
+      { name: 'Process Automation', desc: 'Map your repetitive workflows — approvals, handoffs, data entry, status updates — and replace them with automated sequences. Triggers fire on schedule or in response to events, routing tasks to the right people with zero manual effort.' },
+      { name: 'Intelligent Scheduling', desc: 'AI-powered scheduling that factors in team capacity, priorities, deadlines, and dependencies. Automatically rebalances when plans change. Integrates with your calendar and project management tools.' },
+      { name: 'Document Extraction', desc: 'Feed in invoices, purchase orders, contracts, or receipts, and get structured data back instantly. Handles varied layouts, handwriting, and multi-page documents. Outputs directly into your existing systems.' },
+      { name: 'Workflow Orchestration', desc: 'Connect multi-step processes across departments. When sales closes a deal, onboarding kicks off automatically. When inventory drops, purchasing gets notified. No more dropped handoffs.' }
+    ],
+    benefits: [
+      'Reduce manual processing time by 60–80% on targeted workflows',
+      'Eliminate data entry errors and duplicate work across teams',
+      'Free up 10+ hours per employee per week on repetitive tasks',
+      'Full audit trail on every automated action for compliance'
+    ]
+  },
+  'customer-experience': {
+    tier: 'core',
+    tierLabel: 'Core Module',
+    title: 'Customer Experience',
+    tagline: 'Respond faster, personalize deeper, and turn every customer interaction into a growth opportunity.',
+    modules: [
+      { name: 'AI Chatbot', desc: 'A conversational assistant trained on your product docs, FAQs, and support history. Resolves common questions instantly, collects context before handoff, and learns from every interaction. Deploys on web, SMS, or messaging apps.' },
+      { name: 'Lead Qualification', desc: 'Score and route inbound leads automatically based on fit, intent, and engagement signals. High-value prospects get fast-tracked to your sales team. Low-fit leads get nurtured with the right content.' },
+      { name: 'Personalization Engine', desc: 'Tailor product recommendations, email content, landing pages, and offers to each customer based on behavior, preferences, and purchase history. Works in real time across channels.' },
+      { name: 'Sentiment Analysis', desc: 'Monitor customer feedback across reviews, support tickets, and social channels. Surface emerging issues before they become trends. Track satisfaction over time by segment, product, or region.' }
+    ],
+    benefits: [
+      'Resolve 40–60% of support inquiries without human intervention',
+      'Increase lead-to-opportunity conversion by qualifying faster',
+      'Deliver personalized experiences that lift engagement and repeat purchases',
+      'Catch negative sentiment trends early and respond proactively'
+    ]
+  },
+  'data-analytics': {
+    tier: 'core',
+    tierLabel: 'Core Module',
+    title: 'Data & Analytics',
+    tagline: 'Turn scattered data into clear answers so your team makes decisions based on evidence, not instinct.',
+    modules: [
+      { name: 'Unified Dashboards', desc: 'Bring data from your CRM, ERP, marketing tools, and spreadsheets into one live view. No more toggling between tabs or waiting for someone to pull a report. Role-based views show each team exactly what they need.' },
+      { name: 'Demand Forecasting', desc: 'Predict sales volume, staffing needs, inventory requirements, or resource demand using models trained on your historical data. Accounts for seasonality, trends, and external factors. Updates continuously as new data flows in.' },
+      { name: 'Anomaly Detection', desc: 'Automatically flag unusual patterns in transactions, system performance, or operational metrics. Catches fraud, equipment failures, and process breakdowns before they escalate. Configurable sensitivity and alert routing.' },
+      { name: 'Natural Language Queries', desc: 'Ask questions about your data in plain English. "What were our top 5 products last quarter?" "Which region is growing fastest?" Get instant, accurate answers without writing SQL or waiting for an analyst.' }
+    ],
+    benefits: [
+      'Cut report generation time from hours to seconds',
+      'Improve forecast accuracy by 25–40% over manual methods',
+      'Detect anomalies in real time instead of discovering them in month-end reviews',
+      'Empower every team member to pull their own data without bottlenecking analysts'
+    ]
+  },
+  'content-marketing': {
+    tier: 'core',
+    tierLabel: 'Core Module',
+    title: 'Content & Marketing',
+    tagline: 'Produce more content, in less time, without sacrificing quality or brand consistency.',
+    modules: [
+      { name: 'Copy Generation', desc: 'Generate on-brand marketing copy, product descriptions, email campaigns, and social posts at scale. Trained on your brand voice, style guide, and past content. Review and approve in a streamlined workflow.' },
+      { name: 'SEO Optimization', desc: 'Identify content gaps, optimize existing pages, and generate keyword-targeted drafts. Tracks rankings, monitors competitors, and recommends improvements based on what is actually driving organic traffic.' },
+      { name: 'Ad Creative Generator', desc: 'Produce and A/B test ad variations across channels automatically. Generate headlines, body copy, and image concepts tailored to each platform. Performance data feeds back into the next round of creative.' },
+      { name: 'Content Repurposing', desc: 'Turn one piece of content into many. A webinar becomes a blog post, social thread, email sequence, and short-form video script. Maintains consistent messaging while adapting format and tone for each channel.' }
+    ],
+    benefits: [
+      'Produce 5–10x more content with the same team size',
+      'Maintain brand consistency across every channel and format',
+      'Improve organic traffic with data-driven SEO recommendations',
+      'Test more ad variations and converge on winners faster'
+    ]
+  },
+  'workforce': {
+    tier: 'specialty',
+    tierLabel: 'Specialty Module',
+    title: 'Workforce',
+    tagline: 'Give your team the tools to find answers instantly, onboard faster, and waste less time in meetings.',
+    modules: [
+      { name: 'Internal Knowledge Base', desc: 'An AI-powered search layer over your company docs, wikis, SOPs, and Slack history. Employees ask questions in natural language and get precise answers with source links. No more digging through folders or pinging colleagues.' },
+      { name: 'Onboarding Assistant', desc: 'A personalized AI guide for new hires. Walks them through company policies, tool setup, role-specific training, and team introductions. Tracks completion, answers questions on demand, and reduces time-to-productivity.' },
+      { name: 'Meeting Summaries', desc: 'Automatically transcribe, summarize, and extract action items from every meeting. Distributes notes to attendees, tracks follow-ups, and makes every past meeting searchable. Works with Zoom, Teams, and Google Meet.' },
+      { name: 'Skills Gap Analysis', desc: 'Map your team\'s current capabilities against role requirements and business needs. Identify training priorities, succession risks, and hiring gaps. Recommend targeted development plans for each employee.' }
+    ],
+    benefits: [
+      'Cut time spent searching for internal information by 70%',
+      'Reduce new hire ramp-up time from months to weeks',
+      'Recover 4+ hours per week per employee lost to unnecessary meetings',
+      'Make data-driven decisions about training, hiring, and team development'
+    ]
+  },
+  'integrations': {
+    tier: 'specialty',
+    tierLabel: 'Specialty Module',
+    title: 'Integrations',
+    tagline: 'Connect your tools into a single, real-time data flow so nothing falls through the cracks.',
+    modules: [
+      { name: 'CRM / ERP Connectors', desc: 'Pre-built connectors for Salesforce, HubSpot, NetSuite, SAP, and 50+ other platforms. Bi-directional sync keeps your systems aligned without manual exports. Configure field mappings, sync frequency, and conflict resolution rules.' },
+      { name: 'API Middleware', desc: 'A managed integration layer that sits between your tools and your AI modules. Handles authentication, rate limiting, error recovery, and data transformation. Build custom integrations without writing infrastructure code.' },
+      { name: 'Data Pipelines', desc: 'Automated ETL flows that move, clean, and transform data between systems in real time. Schedule batch jobs or trigger on events. Built-in monitoring alerts you when a pipeline fails or data quality drops.' },
+      { name: 'Webhook Orchestration', desc: 'React to events across your entire tool stack. When a deal closes in your CRM, trigger invoicing, provisioning, and onboarding simultaneously. Chain actions across systems with conditional logic and error handling.' }
+    ],
+    benefits: [
+      'Eliminate manual data entry between disconnected systems',
+      'Ensure every team works from the same, up-to-date data',
+      'Reduce integration maintenance with managed connectors and monitoring',
+      'React to business events in real time across your entire stack'
+    ]
+  },
+  'computer-vision': {
+    tier: 'specialty',
+    tierLabel: 'Specialty Module',
+    title: 'Computer Vision',
+    tagline: 'Turn your cameras and images into intelligent sensors that monitor, inspect, and alert automatically.',
+    modules: [
+      { name: 'Camera Monitoring', desc: 'Real-time analysis of security camera feeds for occupancy counting, zone intrusion, loitering detection, and safety compliance. Configurable alert rules route notifications to the right team. Works with existing camera infrastructure.' },
+      { name: 'Quality Inspection', desc: 'Automated visual inspection for manufacturing, packaging, and food production. Detects defects, contamination, labeling errors, and dimensional inconsistencies at line speed. Learns from your quality standards and improves over time.' },
+      { name: 'Object Detection & Tracking', desc: 'Identify, classify, and track objects in images or video. Applications include inventory counting on shelves, vehicle tracking in lots, package sorting, and asset management. Custom-trained on your specific objects and environments.' },
+      { name: 'Document & Image Analysis', desc: 'Extract text, tables, signatures, and visual elements from scanned documents, photos, and diagrams. Handles poor lighting, skewed angles, and varied formats. Goes beyond OCR with contextual understanding of document structure.' }
+    ],
+    benefits: [
+      'Catch defects at line speed that human inspectors miss',
+      'Monitor facilities 24/7 without increasing headcount',
+      'Automate inventory counts and reduce shrinkage',
+      'Digitize paper-based processes with high-accuracy document analysis'
+    ]
+  },
+  'voice-speech': {
+    tier: 'specialty',
+    tierLabel: 'Specialty Module',
+    title: 'Voice & Speech',
+    tagline: 'Automate phone interactions, transcribe every call, and extract insights from conversations at scale.',
+    modules: [
+      { name: 'Call Transcription', desc: 'Automatically transcribe customer calls, sales conversations, and internal meetings with speaker identification. Search across your entire call history by keyword, topic, or sentiment. Flag compliance risks and coaching opportunities.' },
+      { name: 'IVR Automation', desc: 'Replace rigid phone trees with a natural-sounding voice assistant that understands intent. Handles appointment scheduling, order status inquiries, account lookups, and FAQ resolution. Escalates to a human when needed, with full context.' },
+      { name: 'Voice Assistants', desc: 'Custom voice interfaces for field workers, warehouse staff, or anyone whose hands are busy. Voice-activated lookups, data entry, checklists, and reporting. Works in noisy environments with domain-specific vocabulary.' },
+      { name: 'Conversation Intelligence', desc: 'Analyze patterns across thousands of calls to surface what top performers do differently, where customers get frustrated, and which objections are hardest to overcome. Feeds insights into training, scripting, and product decisions.' }
+    ],
+    benefits: [
+      'Transcribe and analyze 100% of calls instead of sampling 2–5%',
+      'Resolve 30–50% of inbound calls without a human agent',
+      'Give field teams hands-free access to information and data entry',
+      'Turn conversation data into actionable coaching and product insights'
+    ]
+  }
+};
+
+const modalOverlay = document.getElementById('modal-overlay');
+const modalContent = document.getElementById('modal-content');
+const modalClose = document.getElementById('modal-close');
+
+function openModal(solutionKey) {
+  const s = solutionDetails[solutionKey];
+  if (!s) return;
+
+  modalContent.innerHTML = `
+    <div class="modal-tier ${s.tier}">${s.tierLabel}</div>
+    <h2>${s.title}</h2>
+    <p class="modal-tagline">${s.tagline}</p>
+
+    <div class="modal-modules">
+      <div class="modal-section-label">Included Modules</div>
+      ${s.modules.map(m => `
+        <div class="modal-module">
+          <h4>${m.name}</h4>
+          <p>${m.desc}</p>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="modal-how">
+      <div class="modal-section-label">How This Helps Your Business</div>
+      <ul>
+        ${s.benefits.map(b => `<li>${b}</li>`).join('')}
+      </ul>
+    </div>
+
+    <div class="modal-cta-row">
+      <a href="#contact" class="btn btn-primary" onclick="closeModal()">Talk to an Expert</a>
+      <a href="#finder" class="btn btn-ghost" onclick="closeModal()">Find My Solution</a>
+    </div>
+  `;
+
+  modalOverlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  modalOverlay.classList.add('fade-out');
+  setTimeout(() => {
+    modalOverlay.classList.remove('open', 'fade-out');
+    document.body.style.overflow = '';
+  }, 300);
+}
+
+modalClose.addEventListener('click', closeModal);
+modalOverlay.addEventListener('click', (e) => {
+  if (e.target === modalOverlay) closeModal();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && modalOverlay.classList.contains('open')) closeModal();
+});
+
+document.querySelectorAll('.learn-more[data-solution]').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    openModal(btn.dataset.solution);
+  });
 });
 </script>
 
